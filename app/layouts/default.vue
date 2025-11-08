@@ -1,5 +1,14 @@
 <script setup lang="ts">
+import { useCartStore } from '@/stores/cart';
+
 const { t } = useI18n();
+
+// Initialize cart store only on client side to avoid hydration issues
+let cartStore: ReturnType<typeof useCartStore> | undefined;
+
+onMounted(() => {
+  cartStore = useCartStore();
+});
 </script>
 <template>
   <!--
@@ -10,28 +19,68 @@ const { t } = useI18n();
    -->
   <div>
     <nav
-      class="p-3 py-2 border-b-4 border-b-[#56CB82] flex justify-between"
-      :class="t('locale.dir') === 'rtl' ? 'flex-row-reverse' : 'flex-row'"
+      class="p-3 py-2 border-b-4 border-b-[#56CB82] flex flex-col sm:flex-row gap-4"
+      :class="t('locale.dir') === 'rtl' ? 'flex-col-reverse sm:flex-row-reverse' : 'flex-col sm:flex-row'"
     >
-      <ul class="flex justify-center items-center align-middle gap-2">
-        <li>
-          <NuxtLink
-            class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
-            to="/"
-            >{{ t("pages.index.link") }}</NuxtLink
-          >
-        </li>
-        <li>
-          <NuxtLink
-            class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
-            to="/minimal"
-          >
-            {{ t("pages.minimal.link") }}
-          </NuxtLink>
-        </li>
-      </ul>
-      <div class="flex justify-end">
-        <div class="flex w-full items-center justify-center gap-2">
+      <div class="flex justify-between items-center">
+        <ul class="flex justify-center items-center align-middle gap-2">
+          <li>
+            <NuxtLink
+              class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+              to="/"
+              >{{ t("pages.index.link") }}</NuxtLink
+            >
+          </li>
+          <li>
+            <NuxtLink
+              class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+              to="/products"
+            >
+              Products
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+              to="/categories"
+            >
+              Categories
+            </NuxtLink>
+          </li>
+          <li>
+            <ClientOnly>
+              <NuxtLink
+                class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+                to="/cart"
+              >
+                Cart 
+                <span 
+                  v-if="cartStore && cartStore.itemCount > 0" 
+                  class="ml-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                >
+                  {{ cartStore.itemCount }}
+                </span>
+              </NuxtLink>
+              <template #fallback>
+                <NuxtLink
+                  class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+                  to="/cart"
+                >
+                  Cart
+                </NuxtLink>
+              </template>
+            </ClientOnly>
+          </li>
+          <li>
+            <NuxtLink
+              class="rounded-md dark:bg-slate-700 p-2 px-3 hover:bg-gray-100 hover:dark:bg-slate-600 text-gray-700 dark:text-white hover:dark:text-white"
+              to="/minimal"
+            >
+              {{ t("pages.minimal.link") }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <div class="flex items-center justify-center gap-2">
           <NuxtLink
             class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100 text-gray-600 dark:hover:bg-slate-700 dark:text-white"
             target="_blank"
@@ -45,6 +94,9 @@ const { t } = useI18n();
           />
           <LanguageSelector />
         </div>
+      </div>
+      <div class="w-full max-w-2xl mx-auto">
+        <SearchInput />
       </div>
     </nav>
     <header class="mx-auto w-full max-w-4xl pt-10">

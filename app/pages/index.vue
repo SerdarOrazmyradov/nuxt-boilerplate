@@ -21,6 +21,15 @@ definePageMeta({
    -->
   <div class="justify-center">
     <section class="flex flex-col items-center mt-10">
+      <h1 class="text-3xl font-bold mb-6">Nuxt Session Storage Cache Demo</h1>
+      
+      <div class="mb-8 p-4 bg-blue-50 rounded-lg text-center">
+        <p class="text-lg mb-4">Session Storage Caching Demo</p>
+        <nuxt-link to="/api-cache-demo" class="inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded">
+          View API Cache Demo
+        </nuxt-link>
+      </div>
+      
       <ul
         class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 [&>li]:text-gray-600 [&>li]:dark:text-gray-200 [&>li]:flex [&>li]:items-center [&>li]:p-2.5 [&>li]:rounded-lg"
       >

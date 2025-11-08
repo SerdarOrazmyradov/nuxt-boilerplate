@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  auth: {
+    atproto: true,
+  },
   //ssr:false,
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -7,6 +10,9 @@ export default defineNuxtConfig({
     public: {
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL || "http://localhost:3000",
     },
+  },
+  future: {
+    compatibilityVersion: 4,
   },
   modules: [
     "@nuxt/eslint",
@@ -19,6 +25,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "@dargmuesli/nuxt-cookie-control",
+    "nuxt-auth-utils",
   ],
   nitro: {
     compressPublicAssets: true,
@@ -49,6 +56,9 @@ export default defineNuxtConfig({
       viewport: "width=device-width, initial-scale=1",
     },
   },
+
+  // Add plugins configuration
+  plugins: ["~/plugins/session-storage.client.ts"],
 
   colorMode: {
     classSuffix: "",
